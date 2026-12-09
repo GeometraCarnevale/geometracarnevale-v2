@@ -14,7 +14,8 @@ export async function POST(req: NextRequest) {
   const code=typeof body.code==="string"?body.code.trim().toUpperCase():"";
   const cf=typeof body.cf==="string"?body.cf.trim().toUpperCase():"";
   if(!/^[A-F0-9]{32}$/.test(code)||! /^[A-Z0-9]{16}$/.test(cf)) return reply({error:"Credenziali non valide"},400);
-  const ip=req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()||"unknown";
+  const ipHeader=process.env.PORTAL_HOSTING==="netlify"?"x-nf-client-connection-ip":"x-vercel-forwarded-for";
+  const ip=req.headers.get(ipHeader)?.split(",")[0]?.trim()||"unknown";
   for(const bucket of [hash("ip",ip),hash("code",code)]) {
    const limit=await call("rpc/portal_allow_attempt",{method:"POST",body:JSON.stringify({p_bucket:bucket})});
    if(!limit.ok) return reply({error:"Servizio non disponibile"},503);
