@@ -11,6 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.geometracarnevale.it"),
+  alternates: { canonical: "/" },
   title: "Geom. Leonardo Carnevale | Pratiche Catastali e Urbanistiche Roma",
   description:
     "Leonardo Carnevale, geometra a Roma. Pratiche catastali, pratiche urbanistiche, APE, condoni edilizi, SCIA nuova attività, occupazione di suolo pubblico e perizie di stima.",
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     title: "Leonardo Carnevale | Geometra Roma",
     description:
       "Consulenza tecnica per pratiche catastali, urbanistiche, APE, condoni edilizi, SCIA, OSP e perizie.",
-    url: "https://geometracarnevale.it",
+    url: "https://www.geometracarnevale.it",
     siteName: "Geometra Carnevale",
     locale: "it_IT",
     type: "website"
