@@ -52,7 +52,7 @@ export default function HomePage() {
             <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
               <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
             </div>
-            <h1 className="text-lg font-light uppercase tracking-[0.2em] transition duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</h1>
+            <span className="text-lg font-light uppercase tracking-[0.2em] transition duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</span>
           </a>
           <nav className="hidden items-center gap-10 text-sm uppercase tracking-[0.15em] text-zinc-300 md:flex">
             {menuItems.map(([label, href]) => (
@@ -62,6 +62,7 @@ export default function HomePage() {
               </a>
             ))}
           </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
         </div>
       </header>
 
@@ -78,7 +79,7 @@ export default function HomePage() {
                 <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
               </div>
             </div>
-            <h2 className="mb-8 text-5xl font-extralight leading-tight tracking-tight text-white/95 md:text-7xl"><span>Eleganza tecnica.</span><br /><span>Precisione progettuale.</span></h2>
+            <h1 className="mb-8 text-5xl font-extralight leading-tight tracking-tight text-white/95 md:text-7xl">Geometra a Roma e provincia</h1><p className="mb-5 text-lg text-zinc-400">Eleganza tecnica. Precisione progettuale.</p>
             <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-zinc-300">Pratiche catastali, pratiche urbanistiche, APE, condoni edilizi, SCIA nuova attività, occupazione di suolo pubblico, perizie di stima e consulenza tecnica professionale per privati e attività.</p>
             <div className="flex flex-col justify-center gap-5 sm:flex-row">
               <a href="#contatti" className="rounded-full border border-white/20 px-8 py-4 text-sm uppercase tracking-[0.2em] transition duration-300 hover:bg-white hover:text-black">Richiedi consulenza</a>
