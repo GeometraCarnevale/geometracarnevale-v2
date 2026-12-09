@@ -251,6 +251,6 @@ export default function PraticheCatastaliPage() {
           </div>
         </div>
       </section>
-    </main>
+    <section className="mx-auto max-w-5xl px-6 pb-16"><h2 className="mb-6 text-2xl font-light">Approfondisci i servizi</h2><div className="flex flex-wrap gap-4"><Link href="/docfa-roma" className="rounded-xl border border-white/20 px-5 py-4 hover:bg-white/10">DOCFA a Roma →</Link><Link href="/voltura-catastale-roma" className="rounded-xl border border-white/20 px-5 py-4 hover:bg-white/10">Voltura catastale a Roma →</Link></div></section></main>
   );
 }
