@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
    if(!limit.ok) return reply({error:"Servizio non disponibile"},503);
    if(await limit.json()!==true) return reply({error:"Troppi tentativi. Riprova più tardi."},429);
   }
-  const q=new URLSearchParams({select:"id,numero,servizio,stato,updated_at",codice_hash:"eq."+hash("code",code),cf_hash:"eq."+hash("cf",cf),accesso_attivo:"eq.true",limit:"1"});
+  const q=new URLSearchParams({select:"id,numero,servizio,stato,updated_at",codice_hash:"eq."+hash("code",code),cf_hash:"eq."+hash("cf",cf),accesso_attivo:"eq.true",or:"(conclusa_at.is.null,conclusa_at.gt."+new Date(Date.now()-90*86400000).toISOString()+")",limit:"1"});
   const result=await call("pratiche?"+q); if(!result.ok) return reply({error:"Servizio non disponibile"},503);
   const rows=await result.json(); if(!rows.length) return reply({error:"Credenziali non valide"},401);
   const {id,...practice}=rows[0];
