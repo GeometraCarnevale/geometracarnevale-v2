@@ -15,7 +15,6 @@ import {
   Zap,
   type LucideIcon
 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 type Servizio = {
   title: string;
@@ -43,38 +42,6 @@ const menuItems: [string, string][] = [
   ["Servizi", "#servizi"],
   ["Contatti", "#contatti"]
 ];
-
-function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const choice = window.localStorage.getItem("cookie-consent");
-    if (!choice) setVisible(true);
-  }, []);
-
-  function saveChoice(choice: "all" | "essential" | "reject") {
-    window.localStorage.setItem("cookie-consent", choice);
-    setVisible(false);
-  }
-
-  if (!visible) return null;
-
-  return (
-    <div className="fixed bottom-6 left-1/2 z-50 w-[95%] max-w-3xl -translate-x-1/2 rounded-3xl border border-white/10 bg-black/90 p-6 shadow-2xl backdrop-blur-2xl">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p className="mb-2 text-sm uppercase tracking-[0.2em] text-white">Cookie Policy</p>
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-400">Questo sito utilizza cookie tecnici ed eventualmente cookie di terze parti per migliorare l’esperienza di navigazione.</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => saveChoice("all")} className="rounded-full bg-white px-5 py-3 text-xs uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200">Accetta tutti</button>
-          <button type="button" onClick={() => saveChoice("essential")} className="rounded-full border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black">Solo essenziali</button>
-          <button type="button" onClick={() => saveChoice("reject")} className="rounded-full border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black">Rifiuta</button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -183,7 +150,6 @@ return (
           <div className="flex items-center gap-6 text-xs tracking-[0.15em]"><a href="https://www.iubenda.com/privacy-policy/37569311" target="_blank" rel="noreferrer" className="transition hover:text-white">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/37569311/cookie-policy" target="_blank" rel="noreferrer" className="transition hover:text-white">Cookie Policy</a></div>
         </div>
       </footer>
-      <CookieBanner />
     </main>
   );
 }
