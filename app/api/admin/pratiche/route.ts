@@ -13,8 +13,14 @@ async function authorize(req:NextRequest){
  const {id}=await user.json();
  if(typeof id!=="string"||! /^[0-9a-f-]{36}$/i.test(id))return null;
  const call=(path:string,init:RequestInit={})=>fetch(url+"/rest/v1/"+path,{...init,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},cache:"no-store"});
- const admin=await call("amministratori?"+new URLSearchParams({select:"user_id",user_id:"eq."+id}));
- if(!admin.ok||!(await admin.json()).length)return null;
+ // Parse the session claim only after the Auth server has validated the token.
+ const jwt=token.slice(7).split(".");
+ if(jwt.length!==3)return null;
+ let claims:{sub?:string;session_id?:string};
+ try{claims=JSON.parse(Buffer.from(jwt[1],"base64url").toString("utf8"));}catch{return null;}
+ if(claims.sub!==id||typeof claims.session_id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(claims.session_id))return null;
+ const session=await call("rpc/portal_admin_session_valid",{method:"POST",body:JSON.stringify({p_user:id,p_session:claims.session_id})});
+ if(!session.ok||await session.json()!==true)return null;
  return {call,hash:(kind:string,value:string)=>createHmac("sha256",pepper).update(kind+":"+value).digest("hex")};
 }
 export async function GET(req:NextRequest){
