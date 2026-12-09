@@ -48,11 +48,11 @@ export default function HomePage() {
     <main className="min-h-screen overflow-x-hidden bg-[#0d0d0d] text-white">
       <header className="fixed left-0 top-0 z-40 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#home" className="group flex items-center gap-4">
-            <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
+          <a href="#home" className="group flex min-w-0 items-center gap-2 md:gap-4">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden md:h-14 md:w-14 rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
               <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
             </div>
-            <span className="text-lg font-light uppercase tracking-[0.2em] transition duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</span>
+            <span className="text-xs font-light uppercase tracking-[0.1em] transition md:tracking-[0.2em] duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</span>
           </a>
           <nav className="hidden items-center gap-10 text-sm uppercase tracking-[0.15em] text-zinc-300 md:flex">
             {menuItems.map(([label, href]) => (
@@ -83,6 +83,7 @@ export default function HomePage() {
             <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-zinc-300">Pratiche catastali, pratiche urbanistiche, APE, condoni edilizi, SCIA nuova attività, occupazione di suolo pubblico, perizie di stima e consulenza tecnica professionale per privati e attività.</p>
             <div className="flex flex-col justify-center gap-5 sm:flex-row">
               <a href="#contatti" className="rounded-full border border-white/20 px-8 py-4 text-sm uppercase tracking-[0.2em] transition duration-300 hover:bg-white hover:text-black">Richiedi consulenza</a>
+              <a href="https://wa.me/393319680185" target="_blank" rel="noreferrer" className="rounded-full bg-white px-8 py-4 text-sm uppercase tracking-[0.2em] text-black hover:bg-zinc-200">WhatsApp</a>
             </div>
           </div>
         </div>
