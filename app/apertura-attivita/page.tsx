@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/apertura-attivita" },
+  openGraph: { url: "/apertura-attivita", title: "Apertura attività Roma | Geometra Carnevale" },
   title: "Apertura Attività Roma | Geom. Leonardo Carnevale",
   description:
     "Assistenza per apertura attività commerciali a Roma e provincia. SCIA commerciale, SUAP, occupazione suolo pubblico, dehors, insegne e autorizzazioni.",
@@ -42,6 +44,7 @@ export default function AperturaAttivitaPage() {
               Contatti
             </Link>
           </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
         </div>
       </header>
 
