@@ -40,7 +40,8 @@ const menuItems: [string, string][] = [
   ["Home", "#home"],
   ["Chi Sono", "#chi-sono"],
   ["Servizi", "#servizi"],
-  ["Contatti", "#contatti"]
+  ["Contatti", "#contatti"],
+  ["Area Clienti", "/stato-pratica"]
 ];
 
 export default function HomePage() {
@@ -62,7 +63,7 @@ export default function HomePage() {
               </a>
             ))}
           </nav>
-<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a><a className="block py-1" href="/stato-pratica">Area Clienti</a></nav></details>
         </div>
       </header>
 
