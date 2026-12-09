@@ -1,0 +1,45 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createHmac, randomBytes } from "node:crypto";
+export const runtime="nodejs";
+const reply=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
+const states=["Incarico ricevuto","Documentazione acquisita","In lavorazione","In attesa di integrazione","Presentata","Conclusa","Archiviata"];
+async function authorize(req:NextRequest){
+ const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,pepper=process.env.PORTAL_PEPPER;
+ if(!url||!key||!pepper||pepper.length<32||process.env.PORTAL_ENABLED!=="true") return null;
+ const token=req.headers.get("authorization");
+ if(!token?.startsWith("Bearer ")) return null;
+ const user=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:token},cache:"no-store"});
+ if(!user.ok)return null;
+ const {id}=await user.json();
+ if(typeof id!=="string"||! /^[0-9a-f-]{36}$/i.test(id))return null;
+ const call=(path:string,init:RequestInit={})=>fetch(url+"/rest/v1/"+path,{...init,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},cache:"no-store"});
+ const admin=await call("amministratori?"+new URLSearchParams({select:"user_id",user_id:"eq."+id}));
+ if(!admin.ok||!(await admin.json()).length)return null;
+ return {call,hash:(kind:string,value:string)=>createHmac("sha256",pepper).update(kind+":"+value).digest("hex")};
+}
+export async function GET(req:NextRequest){
+ try{const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
+ const r=await a.call("pratiche?select=id,numero,servizio,stato,accesso_attivo,updated_at&order=updated_at.desc&limit=200");
+ return r.ok?reply(await r.json()):reply({error:"Errore archivio"},503);
+ }catch{return reply({error:"Servizio non disponibile"},503);}
+}
+export async function POST(req:NextRequest){
+ try{const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
+ const raw=await req.text();if(raw.length>4096)return reply({error:"Richiesta non valida"},400);
+ const b=JSON.parse(raw);
+ if(typeof b.numero!=="string"||! /^[A-Z0-9-]{1,40}$/.test(b.numero)||typeof b.servizio!=="string"||!b.servizio.trim()||b.servizio.length>150||typeof b.cf!=="string"||! /^[A-Z0-9]{16}$/.test(b.cf)||!states.includes(b.stato))return reply({error:"Dati non validi"},400);
+ const code=randomBytes(16).toString("hex").toUpperCase();
+ const r=await a.call("pratiche",{method:"POST",body:JSON.stringify({numero:b.numero,servizio:b.servizio,stato:b.stato,codice_hash:a.hash("code",code),cf_hash:a.hash("cf",b.cf),accesso_attivo:true})});
+ return r.ok?reply({code},201):reply({error:"Impossibile creare la pratica"},400);
+ }catch{return reply({error:"Servizio non disponibile"},503);}
+}
+export async function PATCH(req:NextRequest){
+ try{const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
+ const raw=await req.text();if(raw.length>4096)return reply({error:"Richiesta non valida"},400);
+ const b=JSON.parse(raw);
+ if(typeof b.id!=="string"||! /^[0-9a-f-]{36}$/i.test(b.id)||!states.includes(b.stato)||typeof b.attivo!=="boolean")return reply({error:"Dati non validi"},400);
+ const r=await a.call("pratiche?"+new URLSearchParams({id:"eq."+b.id}),{method:"PATCH",body:JSON.stringify({stato:b.stato,accesso_attivo:b.attivo,updated_at:new Date().toISOString()})});
+ if(!r.ok||!(await r.json()).length)return reply({error:"Aggiornamento non riuscito"},400);
+ return reply({ok:true});
+ }catch{return reply({error:"Servizio non disponibile"},503);}
+}
