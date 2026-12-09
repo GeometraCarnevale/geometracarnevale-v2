@@ -14,10 +14,11 @@ async function verify() {
   if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".supabase.co") || parsed.pathname !== "/") throw new Error("Invalid production Supabase URL");
   const endpoint = parsed.origin + "/rest/v1/";
   const options = {headers:{apikey:key},cache:"no-store",signal:AbortSignal.timeout(10000)};
-  const result = await fetch(endpoint + "pratiche?select=id&limit=0",options);
+  const result = await fetch(endpoint + "pratiche?select=id,conclusa_at&limit=0",options);
   if (!result.ok) throw new Error("Production database check failed: HTTP "+result.status);
   const session = await fetch(endpoint+"rpc/portal_admin_session_valid", {...options,method:"POST",headers:{apikey:key,"Content-Type":"application/json"},body:JSON.stringify({p_user:"00000000-0000-0000-0000-000000000000",p_session:"00000000-0000-0000-0000-000000000000"})});
   if (!session.ok || await session.json() !== false) throw new Error("Production session guard check failed");
   console.log("Production portal configuration verified (read-only checks).");
+  console.log("Production portal enabled: "+(enabled === "true" ? "yes" : "no"));
 }
 verify().catch(()=>{console.error("Production portal verification failed. Check configuration and Supabase availability.");process.exitCode=1;});
