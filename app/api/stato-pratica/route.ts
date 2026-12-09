@@ -3,10 +3,10 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 const reply = (data: unknown, status=200) => NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(req: NextRequest) {
- const url=process.env.SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY, pepper=process.env.PORTAL_PEPPER;
+ const url=process.env.SUPABASE_URL, key=(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY), pepper=process.env.PORTAL_PEPPER;
  if (!url || !key || !pepper || pepper.length<32 || process.env.PORTAL_ENABLED!=="true") return reply({error:"Servizio non disponibile"},503);
  const hash=(kind:string,value:string)=>createHmac("sha256",pepper).update(kind+":"+value).digest("hex");
- const headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
+ const headers={apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key}),"Content-Type":"application/json"};
  const call=(path:string,init:RequestInit={})=>fetch(url+"/rest/v1/"+path,{...init,headers,cache:"no-store"});
  try {
   const raw=await req.text(); if(raw.length>2048) return reply({error:"Richiesta non valida"},400);
