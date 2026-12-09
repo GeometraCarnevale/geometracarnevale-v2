@@ -37,7 +37,10 @@ export async function PATCH(req:NextRequest){
  try{const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
  const raw=await req.text();if(raw.length>4096)return reply({error:"Richiesta non valida"},400);
  const b=JSON.parse(raw);
- if(typeof b.id!=="string"||! /^[0-9a-f-]{36}$/i.test(b.id)||!states.includes(b.stato)||typeof b.attivo!=="boolean")return reply({error:"Dati non validi"},400);
+ if(typeof b.id!=="string"||! /^[0-9a-f-]{36}$/i.test(b.id) )return reply({error:"Dati non validi"},400);
+ if(b.action==="rotate"){const code=randomBytes(16).toString("hex").toUpperCase();const r=await a.call("pratiche?"+new URLSearchParams({id:"eq."+b.id}),{method:"PATCH",body:JSON.stringify({codice_hash:a.hash("code",code),updated_at:new Date().toISOString()})});return r.ok&&(await r.json()).length?reply({code}):reply({error:"Rigenerazione non riuscita"},400);}
+ if(b.action==="message"){if(typeof b.messaggio!=="string"||!b.messaggio.trim()||b.messaggio.length>1000)return reply({error:"Messaggio non valido"},400);const r=await a.call("aggiornamenti_pratica",{method:"POST",body:JSON.stringify({pratica_id:b.id,messaggio:b.messaggio.trim()})});return r.ok?reply({ok:true}):reply({error:"Invio non riuscito"},400);}
+ if(!states.includes(b.stato)||typeof b.attivo!=="boolean")return reply({error:"Dati non validi"},400);
  const r=await a.call("pratiche?"+new URLSearchParams({id:"eq."+b.id}),{method:"PATCH",body:JSON.stringify({stato:b.stato,accesso_attivo:b.attivo,updated_at:new Date().toISOString()})});
  if(!r.ok||!(await r.json()).length)return reply({error:"Aggiornamento non riuscito"},400);
  return reply({ok:true});
