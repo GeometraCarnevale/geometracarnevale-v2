@@ -1,8 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import {usePathname} from "next/navigation";
 
 export default function CookieBanner() {
+  const path = usePathname();
+  if (path === '/admin' || path?.startsWith('/admin/') || path === '/stato-pratica' || path?.startsWith('/stato-pratica/')) return null;
+  return <MarketingConsent/>;
+}
+
+function MarketingConsent() {
   const [visible, setVisible] = useState(false);
   const [allowed, setAllowed] = useState(false);
 
