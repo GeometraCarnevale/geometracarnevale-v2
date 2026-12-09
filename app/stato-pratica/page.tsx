@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Area clienti | Geom. Leonardo Carnevale", robots: { index: false, follow: false } };
-export default function Page() {
- return <main className="min-h-screen bg-[#0d0d0d] px-6 py-12 text-white"><header className="mx-auto max-w-5xl"><Link href="/" className="text-sm uppercase tracking-widest">Geom. Leonardo Carnevale</Link></header><section className="mx-auto mt-16 max-w-lg rounded-3xl border border-white/10 bg-white/[0.03] p-8"><p className="mb-4 text-xs uppercase tracking-widest text-zinc-400">Area riservata</p><h1 className="mb-4 text-4xl font-light">Stato pratica</h1><p className="mb-8 text-zinc-400">Il servizio di consultazione delle pratiche è in preparazione.</p><fieldset disabled className="space-y-5 opacity-60"><label className="block">Codice pratica<input disabled className="mt-2 w-full rounded-xl border border-white/20 bg-black p-3" placeholder="Codice riservato" /></label><label className="block">Codice fiscale<input disabled className="mt-2 w-full rounded-xl border border-white/20 bg-black p-3" placeholder="Codice fiscale" /></label><button disabled type="button" className="w-full rounded-full bg-white p-3 text-black">Consulta pratica</button></fieldset><p className="mt-6 text-sm text-zinc-400">Per informazioni sulla tua pratica, contatta direttamente lo studio.</p><a href="https://wa.me/393319680185" className="mt-4 inline-block underline">Contattami su WhatsApp</a></section></main>;
-}
+import type {Metadata} from "next";
+import Lookup from "./Lookup";
+export const dynamic="force-dynamic";
+export const metadata:Metadata={title:"Area clienti | Geom. Leonardo Carnevale",robots:{index:false,follow:false}};
+export default function Page(){return <main className="min-h-screen bg-[#0d0d0d] px-6 py-12 text-white"><header className="mx-auto max-w-5xl"><Link href="/">Geom. Leonardo Carnevale</Link></header><section className="mx-auto mt-16 max-w-lg rounded-3xl border border-white/10 bg-white/[0.03] p-8"><h1 className="mb-6 text-4xl font-light">Stato pratica</h1>{process.env.PORTAL_ENABLED==="true"?<Lookup/>:<p>Il servizio di consultazione delle pratiche è in preparazione.</p>}<a href="https://wa.me/393319680185" className="mt-6 inline-block underline">Contattami su WhatsApp</a></section></main>;}
