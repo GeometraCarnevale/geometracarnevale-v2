@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/pratiche-catastali" },
+  openGraph: { url: "/pratiche-catastali", title: "Pratiche catastali Roma | Geometra Carnevale" },
   title: "Pratiche Catastali Roma | Geom. Leonardo Carnevale",
   description:
     "Pratiche catastali a Roma e provincia. DOCFA, variazioni catastali, accatastamenti, volture, visure e planimetrie catastali. Richiedi una consulenza.",
@@ -42,6 +44,7 @@ export default function PraticheCatastaliPage() {
               Contatti
             </Link>
           </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
         </div>
       </header>
 
