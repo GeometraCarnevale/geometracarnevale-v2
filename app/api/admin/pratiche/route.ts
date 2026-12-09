@@ -47,3 +47,16 @@ export async function PATCH(req:NextRequest){
  return reply({ok:true});
  }catch{return reply({error:"Servizio non disponibile"},503);}
 }
+
+export async function DELETE(req:NextRequest){
+ try{
+  const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
+  const raw=await req.text();if(raw.length>1024)return reply({error:"Richiesta non valida"},400);
+  const b=JSON.parse(raw);
+  if(typeof b.id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.id)||typeof b.numero!=="string"||! /^[A-Z0-9-]{1,40}$/.test(b.numero))return reply({error:"Dati non validi"},400);
+  const filter=new URLSearchParams({id:"eq."+b.id,numero:"eq."+b.numero});
+  const result=await a.call("pratiche?"+filter,{method:"DELETE"});
+  if(!result.ok||!(await result.json()).length)return reply({error:"Eliminazione non riuscita"},400);
+  return reply({ok:true});
+ }catch{return reply({error:"Servizio non disponibile"},503);}
+}
