@@ -2,7 +2,8 @@
 async function verify() {
   const onNetlify = process.env.NETLIFY === "true";
   if (onNetlify && process.env.CONTEXT !== "production") {
-    if (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.PORTAL_ENABLED === "true") throw new Error("Portal credentials must not be used in Netlify previews");
+    const hasRealSecret = value => Boolean(value && value !== "disabled");
+    if (hasRealSecret(process.env.SUPABASE_SECRET_KEY) || hasRealSecret(process.env.SUPABASE_SERVICE_ROLE_KEY) || hasRealSecret(process.env.PORTAL_PEPPER) || process.env.PORTAL_ENABLED === "true") throw new Error("Portal credentials must not be used in Netlify previews");
     return;
   }
   if (!onNetlify && process.env.VERCEL_ENV !== "production") return;
