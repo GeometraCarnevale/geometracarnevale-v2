@@ -44,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="it">
       <body className={`${inter.variable} font-sans`}>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"ProfessionalService","name":"Geom. Leonardo Carnevale","url":"https://www.geometracarnevale.it","areaServed":{"@type":"City","name":"Roma"},"description":"Pratiche catastali, urbanistiche, certificazioni energetiche e perizie tecniche."}).replace(/</g, "\\u003c") }} />
   {children}
 
   <CookieBanner />
