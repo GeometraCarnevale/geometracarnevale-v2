@@ -25,7 +25,7 @@ async function authorize(req:NextRequest){
 }
 export async function GET(req:NextRequest){
  try{const a=await authorize(req);if(!a)return reply({error:"Accesso non autorizzato"},403);
- const r=await a.call("pratiche?select=id,numero,servizio,stato,accesso_attivo,updated_at,aggiornamenti_pratica(messaggio,created_at)&order=updated_at.desc&limit=200");
+ const r=await a.call("pratiche?select=id,numero,servizio,stato,accesso_attivo,updated_at,conclusa_at,aggiornamenti_pratica(messaggio,created_at)&order=updated_at.desc&limit=200");
  return r.ok?reply(await r.json()):reply({error:"Errore archivio"},503);
  }catch{return reply({error:"Servizio non disponibile"},503);}
 }
