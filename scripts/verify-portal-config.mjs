@@ -1,6 +1,11 @@
 // Production release gate: never print credentials or response bodies.
 async function verify() {
-  if (process.env.VERCEL_ENV !== "production") return;
+  const onNetlify = process.env.NETLIFY === "true";
+  if (onNetlify && process.env.CONTEXT !== "production") {
+    if (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.PORTAL_ENABLED === "true") throw new Error("Portal credentials must not be used in Netlify previews");
+    return;
+  }
+  if (!onNetlify && process.env.VERCEL_ENV !== "production") return;
   const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, SUPABASE_PUBLISHABLE_KEY: publicKey, PORTAL_PEPPER: pepper, PORTAL_ENABLED: enabled } = process.env;
   if (!enabled && !key) return;
   if (!url || !key?.startsWith("sb_secret_") || !publicKey?.startsWith("sb_publishable_") || !/^[a-f0-9]{64}$/i.test(pepper || "") || !["true","false"].includes(enabled)) throw new Error("Missing or invalid production portal configuration");
