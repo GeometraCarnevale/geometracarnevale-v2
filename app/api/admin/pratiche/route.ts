@@ -4,15 +4,15 @@ export const runtime="nodejs";
 const reply=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{"Cache-Control":"no-store"}});
 const states=["Incarico ricevuto","Documentazione acquisita","In lavorazione","In attesa di integrazione","Presentata","Conclusa","Archiviata"];
 async function authorize(req:NextRequest){
- const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,pepper=process.env.PORTAL_PEPPER;
+ const url=process.env.SUPABASE_URL,key=(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY),pepper=process.env.PORTAL_PEPPER;
  if(!url||!key||!pepper||pepper.length<32||process.env.PORTAL_ENABLED!=="true") return null;
  const token=req.headers.get("authorization");
  if(!token?.startsWith("Bearer ")) return null;
- const user=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:token},cache:"no-store"});
+ const user=await fetch(url+"/auth/v1/user",{headers:{apikey:process.env.SUPABASE_PUBLISHABLE_KEY || key,Authorization:token},cache:"no-store"});
  if(!user.ok)return null;
  const {id}=await user.json();
  if(typeof id!=="string"||! /^[0-9a-f-]{36}$/i.test(id))return null;
- const call=(path:string,init:RequestInit={})=>fetch(url+"/rest/v1/"+path,{...init,headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=representation"},cache:"no-store"});
+ const call=(path:string,init:RequestInit={})=>fetch(url+"/rest/v1/"+path,{...init,headers:{apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key}),"Content-Type":"application/json",Prefer:"return=representation"},cache:"no-store"});
  // Parse the session claim only after the Auth server has validated the token.
  const jwt=token.slice(7).split(".");
  if(jwt.length!==3)return null;
