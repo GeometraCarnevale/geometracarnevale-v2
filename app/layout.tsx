@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
-import Script from "next/script";
+import CookieBanner from "./CookieBanner";
 import "./globals.css";
 
 const inter = Inter({
@@ -44,20 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className={`${inter.variable} font-sans`}>
   {children}
 
-  <Script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=AW-18192593806"
-  />
-
-  <Script id="google-ads">
-    {`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'AW-18192593806');
-    `}
-  </Script>
+  <CookieBanner />
 </body>
     </html>
   );
