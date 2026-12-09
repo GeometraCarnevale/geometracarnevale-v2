@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/certificazione-energetica-ape" },
+  openGraph: { url: "/certificazione-energetica-ape", title: "Certificazione energetica APE Roma | Geometra Carnevale" },
   title: "Certificazione Energetica APE Roma | Geom. Leonardo Carnevale",
   description:
     "Attestato di Prestazione Energetica APE a Roma e provincia. APE per vendita, locazione e pratiche immobiliari. Richiedi una consulenza.",
@@ -35,6 +37,7 @@ export default function ApePage() {
         Contatti
       </Link>
     </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
   </div>
 </header>
       <section className="px-6 pt-32 pb-20 border-b border-white/10">
