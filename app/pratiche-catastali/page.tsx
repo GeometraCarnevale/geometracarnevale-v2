@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   alternates: { canonical: "/pratiche-catastali" },
   openGraph: { url: "/pratiche-catastali", title: "Pratiche catastali Roma | Geometra Carnevale" },
-  title: "Pratiche Catastali Roma | Geom. Leonardo Carnevale",
+  title: "Pratiche Catastali Roma: DOCFA e Volture | Geom. Carnevale",
   description:
     "Pratiche catastali a Roma e provincia. DOCFA, variazioni catastali, accatastamenti, volture, visure e planimetrie catastali. Richiedi una consulenza.",
 };
@@ -55,7 +55,7 @@ export default function PraticheCatastaliPage() {
           </p>
 
           <h1 className="mb-8 text-4xl font-extralight leading-tight md:text-6xl">
-            Pratiche Catastali
+            Pratiche Catastali a Roma
           </h1>
 
           <p className="max-w-3xl text-lg leading-relaxed text-zinc-300">
