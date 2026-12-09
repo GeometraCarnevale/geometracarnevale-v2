@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/pratiche-urbanistiche" },
+  openGraph: { url: "/pratiche-urbanistiche", title: "Pratiche urbanistiche Roma | Geometra Carnevale" },
   title: "Pratiche Urbanistiche Roma | Geom. Leonardo Carnevale",
   description:
     "Pratiche urbanistiche a Roma e provincia. CILA, SCIA, sanatorie edilizie, condoni, occupazione suolo pubblico e cambio destinazione d'uso.",
@@ -34,6 +36,7 @@ export default function PraticheUrbanistichePage() {
             <Link href="/#servizi">Servizi</Link>
             <Link href="/#contatti">Contatti</Link>
           </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
         </div>
       </header>
 
