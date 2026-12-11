@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/certificazione-energetica-ape" },
+  openGraph: { url: "/certificazione-energetica-ape", title: "Certificazione energetica APE Roma | Geometra Carnevale" },
   title: "Certificazione Energetica APE Roma | Geom. Leonardo Carnevale",
   description:
     "Attestato di Prestazione Energetica APE a Roma e provincia. APE per vendita, locazione e pratiche immobiliari. Richiedi una consulenza.",
@@ -12,11 +14,11 @@ export default function ApePage() {
     <main className="min-h-screen bg-[#0d0d0d] text-white">
       <header className="fixed left-0 top-0 z-40 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
   <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-    <Link href="/" className="group flex items-center gap-4">
-      <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
+    <Link href="/" className="group flex min-w-0 items-center gap-2 md:gap-4">
+      <div className="relative h-10 w-10 shrink-0 overflow-hidden md:h-14 md:w-14 rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
               <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
             </div>
-      <span className="text-lg font-light uppercase tracking-[0.2em] transition duration-300 group-hover:text-zinc-300 md:text-xl">
+      <span className="text-xs font-light uppercase tracking-[0.1em] transition md:tracking-[0.2em] duration-300 group-hover:text-zinc-300 md:text-xl">
         Geom. Leonardo Carnevale
       </span>
     </Link>
@@ -35,6 +37,7 @@ export default function ApePage() {
         Contatti
       </Link>
     </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a></nav></details>
   </div>
 </header>
       <section className="px-6 pt-32 pb-20 border-b border-white/10">

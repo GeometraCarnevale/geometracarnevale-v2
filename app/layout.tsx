@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
-import Script from "next/script";
+import CookieBanner from "./CookieBanner";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,6 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.geometracarnevale.it"),
+  alternates: { canonical: "/" },
   title: "Geom. Leonardo Carnevale | Pratiche Catastali e Urbanistiche Roma",
   description:
     "Leonardo Carnevale, geometra a Roma. Pratiche catastali, pratiche urbanistiche, APE, condoni edilizi, SCIA nuova attività, occupazione di suolo pubblico e perizie di stima.",
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     title: "Leonardo Carnevale | Geometra Roma",
     description:
       "Consulenza tecnica per pratiche catastali, urbanistiche, APE, condoni edilizi, SCIA, OSP e perizie.",
-    url: "https://geometracarnevale.it",
+    url: "https://www.geometracarnevale.it",
     siteName: "Geometra Carnevale",
     locale: "it_IT",
     type: "website"
@@ -42,22 +44,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="it">
       <body className={`${inter.variable} font-sans`}>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"ProfessionalService","name":"Geom. Leonardo Carnevale","url":"https://www.geometracarnevale.it","areaServed":{"@type":"City","name":"Roma"},"description":"Pratiche catastali, urbanistiche, certificazioni energetiche e perizie tecniche."}).replace(/</g, "\\u003c") }} />
   {children}
 
-  <Script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=AW-18192593806"
-  />
-
-  <Script id="google-ads">
-    {`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'AW-18192593806');
-    `}
-  </Script>
+  <CookieBanner />
 </body>
     </html>
   );

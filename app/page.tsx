@@ -15,7 +15,6 @@ import {
   Zap,
   type LucideIcon
 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 type Servizio = {
   title: string;
@@ -41,51 +40,20 @@ const menuItems: [string, string][] = [
   ["Home", "#home"],
   ["Chi Sono", "#chi-sono"],
   ["Servizi", "#servizi"],
-  ["Contatti", "#contatti"]
+  ["Contatti", "#contatti"],
+  ["Area Clienti", "/stato-pratica"]
 ];
-
-function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const choice = window.localStorage.getItem("cookie-consent");
-    if (!choice) setVisible(true);
-  }, []);
-
-  function saveChoice(choice: "all" | "essential" | "reject") {
-    window.localStorage.setItem("cookie-consent", choice);
-    setVisible(false);
-  }
-
-  if (!visible) return null;
-
-  return (
-    <div className="fixed bottom-6 left-1/2 z-50 w-[95%] max-w-3xl -translate-x-1/2 rounded-3xl border border-white/10 bg-black/90 p-6 shadow-2xl backdrop-blur-2xl">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p className="mb-2 text-sm uppercase tracking-[0.2em] text-white">Cookie Policy</p>
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-400">Questo sito utilizza cookie tecnici ed eventualmente cookie di terze parti per migliorare l’esperienza di navigazione.</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => saveChoice("all")} className="rounded-full bg-white px-5 py-3 text-xs uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200">Accetta tutti</button>
-          <button type="button" onClick={() => saveChoice("essential")} className="rounded-full border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black">Solo essenziali</button>
-          <button type="button" onClick={() => saveChoice("reject")} className="rounded-full border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black">Rifiuta</button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#0d0d0d] text-white">
       <header className="fixed left-0 top-0 z-40 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#home" className="group flex items-center gap-4">
-            <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
+          <a href="#home" className="group flex min-w-0 items-center gap-2 md:gap-4">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden md:h-14 md:w-14 rounded-2xl border border-white/10 bg-white/90 shadow-lg transition duration-300 group-hover:border-white/40">
               <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
             </div>
-            <h1 className="text-lg font-light uppercase tracking-[0.2em] transition duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</h1>
+            <span className="text-xs font-light uppercase tracking-[0.1em] transition md:tracking-[0.2em] duration-300 group-hover:text-zinc-300 md:text-xl">Geom. Leonardo Carnevale</span>
           </a>
           <nav className="hidden items-center gap-10 text-sm uppercase tracking-[0.15em] text-zinc-300 md:flex">
             {menuItems.map(([label, href]) => (
@@ -95,6 +63,7 @@ export default function HomePage() {
               </a>
             ))}
           </nav>
+<details className="relative md:hidden"><summary className="cursor-pointer list-none rounded-lg border border-white/30 px-3 py-2 text-sm text-white">Menu</summary><nav aria-label="Navigazione mobile" className="absolute right-0 top-full mt-3 w-52 space-y-3 rounded-xl border border-white/20 bg-black p-5 text-white"><a className="block py-1" href="/">Home</a><a className="block py-1" href="/#chi-sono">Chi sono</a><a className="block py-1" href="/#servizi">Servizi</a><a className="block py-1" href="/#contatti">Contatti</a><a className="block py-1" href="/stato-pratica">Area Clienti</a></nav></details>
         </div>
       </header>
 
@@ -111,10 +80,11 @@ export default function HomePage() {
                 <Image src="/logo-geometra-carnevale.jpg" alt="Logo Geometra Carnevale" fill priority className="object-cover" />
               </div>
             </div>
-            <h2 className="mb-8 text-5xl font-extralight leading-tight tracking-tight text-white/95 md:text-7xl"><span>Eleganza tecnica.</span><br /><span>Precisione progettuale.</span></h2>
+            <h1 className="mb-8 text-5xl font-extralight leading-tight tracking-tight text-white/95 md:text-7xl">Geometra a Roma e provincia</h1><p className="mb-5 text-lg text-zinc-400">Eleganza tecnica. Precisione progettuale.</p>
             <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-zinc-300">Pratiche catastali, pratiche urbanistiche, APE, condoni edilizi, SCIA nuova attività, occupazione di suolo pubblico, perizie di stima e consulenza tecnica professionale per privati e attività.</p>
             <div className="flex flex-col justify-center gap-5 sm:flex-row">
               <a href="#contatti" className="rounded-full border border-white/20 px-8 py-4 text-sm uppercase tracking-[0.2em] transition duration-300 hover:bg-white hover:text-black">Richiedi consulenza</a>
+              <a href="https://wa.me/393319680185" target="_blank" rel="noreferrer" className="rounded-full bg-white px-8 py-4 text-sm uppercase tracking-[0.2em] text-black hover:bg-zinc-200">WhatsApp</a>
             </div>
           </div>
         </div>
@@ -183,7 +153,6 @@ return (
           <div className="flex items-center gap-6 text-xs tracking-[0.15em]"><a href="https://www.iubenda.com/privacy-policy/37569311" target="_blank" rel="noreferrer" className="transition hover:text-white">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/37569311/cookie-policy" target="_blank" rel="noreferrer" className="transition hover:text-white">Cookie Policy</a></div>
         </div>
       </footer>
-      <CookieBanner />
     </main>
   );
 }
