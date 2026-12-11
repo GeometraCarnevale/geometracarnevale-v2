@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_ORIGIN } from "./site-origin";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://www.geometracarnevale.it";
-
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

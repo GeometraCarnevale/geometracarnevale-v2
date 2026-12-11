@@ -1,36 +1,35 @@
 import type { MetadataRoute } from "next";
+import { SITE_ORIGIN } from "./site-origin";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.geometracarnevale.it";
-
   return [
     {
-      url: baseUrl,
+      url: `${SITE_ORIGIN}/`,
       priority: 1,
     },
     {
-      url: `${baseUrl}/certificazione-energetica-ape`,
+      url: `${SITE_ORIGIN}/certificazione-energetica-ape`,
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/pratiche-catastali`,
+      url: `${SITE_ORIGIN}/pratiche-catastali`,
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/pratiche-urbanistiche`,
+      url: `${SITE_ORIGIN}/pratiche-urbanistiche`,
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/apertura-attivita`,
+      url: `${SITE_ORIGIN}/apertura-attivita`,
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/perizie-tecniche`,
+      url: `${SITE_ORIGIN}/perizie-tecniche`,
       priority: 0.9,
     },
-    { url: `${baseUrl}/docfa-roma`, priority: 0.8 },
-    { url: `${baseUrl}/voltura-catastale-roma`, priority: 0.8 },
-    { url: `${baseUrl}/cila-roma`, priority: 0.8 },
-    { url: `${baseUrl}/perizia-immobiliare-roma`, priority: 0.8 },
+    { url: `${SITE_ORIGIN}/docfa-roma`, priority: 0.8 },
+    { url: `${SITE_ORIGIN}/voltura-catastale-roma`, priority: 0.8 },
+    { url: `${SITE_ORIGIN}/cila-roma`, priority: 0.8 },
+    { url: `${SITE_ORIGIN}/perizia-immobiliare-roma`, priority: 0.8 },
   ];
 }
